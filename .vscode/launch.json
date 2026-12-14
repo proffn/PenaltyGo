@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "player-service",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/player-service",
+      "env": {
+        "configPath": "${workspaceFolder}/config.yaml"
+      }
+    },
+    {
+      "name": "game-service",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/game-service",
+      "env": {
+        "configPath": "${workspaceFolder}/config.yaml",
+        "swaggerPath": "${workspaceFolder}/internal/pb/swagger/penaltygo.swagger.json"
+      }
+    }
+  ]
+}

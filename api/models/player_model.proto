@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package players.models.v1;
+
+option go_package = "github.com/proffn/PenaltyGo/internal/pb/models";
+
+message PlayerInfoModel {
+    uint64 id           = 1;
+    string name         = 2;
+    uint64 games_played = 3;
+    uint64 goals        = 4;
+    uint64 best_score   = 5;
+}

@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+.idea
+
+*.out
+*.exe
+*.test
+*.zip
+
+.env
+.env.local
+
+bin
+dist
+tmp

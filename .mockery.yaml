@@ -1,0 +1,21 @@
+packages:
+  github.com/proffn/PenaltyGo/internal/services/playerService:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "mocks.go"
+      pkgname: "mocks"
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      PlayerStorage:
+      LeaderboardCache:
+        config:
+          filename: "cache.go"
+
+  github.com/proffn/PenaltyGo/internal/services/gameService:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "mocks.go"
+      pkgname: "mocks"
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      GameStorage:

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1014" />
+    <title>PenaltyGo — серия пенальти</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="top wrap">
+        <a class="brand" href="#" aria-label="PenaltyGo, главное меню">
+          <i class="mark">
+            <b></b>
+            <b></b>
+            <b></b>
+          </i>
+          PENALTY
+          <em>GO</em>
+        </a>
+        <div class="tools">
+          <span id="connection">
+            <i></i>
+            <span>Связь с сервером</span>
+          </span>
+          <button id="sound" class="square" aria-label="Включить звук" title="Включить звук">
+            <span data-icon="mute"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="arena" class="arena menu">
+        <div class="art"></div>
+        <div id="world"></div>
+        <div class="shade"></div>
+
+        <section id="menu" class="intro">
+          <div class="eyebrow">
+            <i></i>
+            ФУТБОЛЬНАЯ АРКАДА
+          </div>
+          <h1>
+            СЕРИЯ
+            <br />
+            <em>ПЕНАЛЬТИ</em>
+          </h1>
+          <p class="lead">Пять ударов. Один вратарь. Твой выход на поле.</p>
+          <form id="start">
+            <label for="name">Имя игрока</label>
+            <div class="input">
+              <span data-icon="user"></span>
+              <input id="name" autocomplete="nickname" required placeholder="Введите имя" />
+            </div>
+            <button class="primary" type="submit">
+              <span data-icon="play"></span>
+              Начать игру
+              <span class="end" data-icon="arrow"></span>
+            </button>
+          </form>
+          <button class="secondary" data-board>
+            <span data-icon="cup"></span>
+            Таблица лидеров
+          </button>
+        </section>
+
+        <div id="hud" hidden>
+          <div class="score">
+            <strong id="player"></strong>
+            <small id="round"></small>
+            <span class="dots" id="dots"></span>
+            <b id="goals"></b>
+          </div>
+          <button class="secondary exit" data-menu>
+            <span data-icon="back"></span>
+            В меню
+          </button>
+          <div class="power">
+            <label for="power">
+              Сила удара
+              <b id="strength">70%</b>
+            </label>
+            <input type="range" min="1" max="100" value="70" id="power" />
+            <small>Нажмите на точку в воротах</small>
+          </div>
+          <output id="feedback" aria-live="polite"></output>
+          <button id="sync" class="secondary" hidden>Проверить состояние серии</button>
+        </div>
+
+        <section id="finish" class="panel" hidden>
+          <div class="eyebrow">СЕРИЯ ЗАВЕРШЕНА</div>
+          <h2 id="finalName"></h2>
+          <p class="bigscore">
+            <span id="finalGoals"></span>
+            <small>/ 5</small>
+          </p>
+          <p id="conversion"></p>
+          <div id="history"></div>
+          <button id="again" class="primary">
+            <span data-icon="play"></span>
+            Играть снова
+          </button>
+          <button class="secondary" data-board>
+            <span data-icon="cup"></span>
+            Таблица лидеров
+          </button>
+          <button data-menu class="link">Главное меню</button>
+        </section>
+
+        <section id="board" class="panel wide" hidden>
+          <div class="eyebrow">
+            <span data-icon="cup"></span>
+            РЕЙТИНГ ИГРОКОВ
+          </div>
+          <h2>Таблица лидеров</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Место</th>
+                  <th>Игрок</th>
+                  <th>Игры</th>
+                  <th>Голы</th>
+                  <th>Лучший результат</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="boardStatus"></p>
+          <div class="actions">
+            <button id="refresh" class="secondary">Обновить</button>
+            <button id="back" class="link">Назад</button>
+          </div>
+        </section>
+        <div id="notice" role="alert" hidden></div>
+      </section>
+
+      <section class="instructions">
+        <div class="guideHead">
+          <span data-icon="pad"></span>
+          <h2>Как играть</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <div class="tile" data-icon="aim"></div>
+            <div>
+              <h3>Прицельтесь</h3>
+              <p>Наведите курсор на точку в воротах.</p>
+            </div>
+          </article>
+          <article>
+            <div class="tile" data-icon="bolt"></div>
+            <div>
+              <h3>Выберите силу</h3>
+              <p>Настройте силу удара ползунком.</p>
+            </div>
+          </article>
+          <article>
+            <div class="tile" data-icon="ball"></div>
+            <div>
+              <h3>Пробейте</h3>
+              <p>Нажмите на ворота, чтобы ударить.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

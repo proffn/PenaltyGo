@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package games.service.v1;
+
+option go_package = "github.com/proffn/PenaltyGo/internal/pb/games_api";
+
+import "models/game_model.proto";
+import "google/api/annotations.proto";
+
+service GameService {
+    rpc CreateGame (CreateGameRequest) returns (CreateGameResponse) {
+        option (google.api.http) = {
+            post: "/games"
+            body: "*"
+        };
+    }
+
+    rpc GetGame (GetGameRequest) returns (GetGameResponse) {
+        option (google.api.http) = {
+            get: "/games/{id}"
+        };
+    }
+
+    rpc MakeShot (MakeShotRequest) returns (MakeShotResponse) {
+        option (google.api.http) = {
+            post: "/games/{id}/shots"
+            body: "*"
+        };
+    }
+}
+
+message CreateGameRequest {
+    uint64 player_id = 1;
+}
+
+message CreateGameResponse {
+    uint64 id = 1;
+}
+
+message GetGameRequest {
+    uint64 id = 1;
+}
+
+message GetGameResponse {
+    games.models.v1.GameInfoModel game = 1;
+}
+
+message MakeShotRequest {
+    uint64 id        = 1;
+    string direction = 2;
+    optional int32 target_x = 3;
+    optional int32 target_y = 4;
+    optional int32 power = 5;
+}
+
+message MakeShotResponse {
+    games.models.v1.GameInfoModel game = 1;
+    games.models.v1.ShotInfoModel shot = 2;
+}

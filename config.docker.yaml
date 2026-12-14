@@ -1,0 +1,24 @@
+database:
+  host: "postgres"
+  port: 5432
+  username: "admin"
+  password: "admin"
+  name: "players_db"
+  games_db_name: "games_db"
+  ssl_mode: "disable"
+
+kafka:
+  host: "kafka"
+  port: 9094
+  game_events_topic_name: "game.events"
+
+PlayerServiceSettings:
+  minNameLen: 1
+  maxNameLen: 50
+
+GameServiceSettings:
+  playerAddr: "player-service:50051"
+
+redis:
+  addr: "redis:6379"
+  ttl: 60

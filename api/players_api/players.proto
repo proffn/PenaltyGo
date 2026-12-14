@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package players.service.v1;
+
+option go_package = "github.com/proffn/PenaltyGo/internal/pb/players_api";
+
+import "models/player_model.proto";
+import "google/api/annotations.proto";
+
+service PlayerService {
+    rpc GetPlayer (GetPlayerRequest) returns (GetPlayerResponse) {
+        option (google.api.http) = {
+            get: "/players/{id}"
+        };
+    }
+
+    rpc CreatePlayer (CreatePlayerRequest) returns (CreatePlayerResponse) {
+        option (google.api.http) = {
+            post: "/players"
+            body: "*"
+        };
+    }
+
+    rpc GetLeaderboard (GetLeaderboardRequest) returns (GetLeaderboardResponse) {
+        option (google.api.http) = {
+            get: "/leaderboard"
+        };
+    }
+}
+
+message GetPlayerRequest {
+    uint64 id = 1;
+}
+
+message GetPlayerResponse {
+    players.models.v1.PlayerInfoModel player = 1;
+}
+
+message CreatePlayerRequest {
+    string name = 1;
+}
+
+message CreatePlayerResponse {
+    uint64 id = 1;
+}
+
+message GetLeaderboardRequest {
+}
+
+message GetLeaderboardResponse {
+    repeated players.models.v1.PlayerInfoModel players = 1;
+}
